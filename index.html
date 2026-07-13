@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quick Software Solutions </title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230F7A5C'/%3E%3Ctext x='50' y='63' font-size='40' font-family='Arial' fill='white' text-anchor='middle' font-weight='bold'%3EAK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mina:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#1C2430;
+    --charcoal-2:#2A3444;
+    --teal:#0F7A5C;
+    --teal-dark:#0B5940;
+    --teal-soft:#E1F2EC;
+    --coral:#E2664B;
+    --coral-soft:#FBE7E1;
+    --paper:#F5F7F6;
+    --card:#FFFFFF;
+    --ink:#1C2430;
+    --ink-soft:#6b7280;
+    --line:#e6e9e7;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    font-family:'Hind Siliguri',sans-serif;
+    color:var(--ink);
+    padding-bottom:70px;
+  }
+  header{
+    background:linear-gradient(155deg, var(--charcoal) 0%, var(--charcoal-2) 100%);
+    color:#EDEFF2;
+    padding:22px 20px 24px;
+    border-bottom:3px solid var(--teal);
+    position:relative;
+  }
+  .brand-row{display:flex;align-items:center;gap:10px;justify-content:center;}
+  .monogram{
+    width:34px;height:34px;border-radius:9px;
+    background:var(--teal);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Mina',sans-serif;font-weight:700;font-size:14px;color:#fff;
+    flex:0 0 auto;
+  }
+  header h1{font-family:'Mina',sans-serif;font-weight:700;font-size:22px;margin:0;text-align:center;}
+  header p{margin:6px 0 0;font-size:12.5px;opacity:0.7;text-align:center;}
+  .sync-pill{
+    position:absolute; top:12px; right:14px;
+    font-size:10.5px; padding:3px 9px; border-radius:20px;
+    background:rgba(255,255,255,0.08); color:#c7ccd2;
+    transition:all 0.25s ease;
+  }
+  .sync-pill.ok{background:rgba(15,122,92,0.25);color:#8fe0c3;}
+  .sync-pill.err{background:rgba(226,102,75,0.25);color:#f3b3a4;}
+
+  .wrap{max-width:560px;margin:0 auto;padding:16px 14px 0;}
+
+  .icon{width:16px;height:16px;vertical-align:-3px;}
+  .icon-lg{width:20px;height:20px;}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 6px;text-align:center;}
+  .stat .icon{color:var(--teal);margin-bottom:4px;}
+  .stat .n{font-family:'Mina',sans-serif;font-weight:700;font-size:19px;color:var(--charcoal);}
+  .stat .l{font-size:10px;color:var(--ink-soft);margin-top:2px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:16px;box-shadow:0 1px 3px rgba(28,36,48,0.04);}
+  .card h2{font-family:'Mina',sans-serif;font-weight:700;font-size:16px;margin:0 0 13px;color:var(--charcoal);display:flex;align-items:center;gap:8px;}
+  .card h2 .icon{color:var(--teal);}
+
+  label{display:block;font-size:12.5px;color:var(--ink-soft);margin:9px 0 4px;}
+  input, select, textarea{
+    width:100%;padding:10px 11px;border-radius:8px;border:1px solid #d8dcd9;
+    font-family:'Hind Siliguri',sans-serif;font-size:14.5px;background:#fcfdfc;
+    transition:border-color 0.15s;
+  }
+  input:focus, select:focus, textarea:focus, button:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft);}
+  textarea{resize:vertical;min-height:64px;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+
+  .btn{border:none;border-radius:8px;font-family:'Hind Siliguri',sans-serif;cursor:pointer;transition:transform 0.05s, background 0.15s;}
+  .btn:active{transform:scale(0.98);}
+  .btn-primary{width:100%;background:var(--teal);color:#fff;padding:12px;font-weight:600;font-size:14.5px;margin-top:13px;display:flex;align-items:center;justify-content:center;gap:7px;}
+  .btn-primary:active{background:var(--teal-dark);}
+  .btn-secondary{background:#fff;border:1px solid var(--line);color:var(--charcoal);padding:9px 12px;font-size:13px;}
+  .btn-ghost{background:none;border:none;color:var(--ink-soft);font-size:13px;cursor:pointer;}
+
+  .search-wrap{position:relative;margin-bottom:12px;}
+  .search-wrap .icon{position:absolute;left:11px;top:11px;color:var(--ink-soft);}
+  .search-wrap input{padding-left:34px;}
+
+  .filters{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:2px;}
+  .filter-btn{flex:0 0 auto;padding:7px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-size:12.5px;color:var(--ink-soft);cursor:pointer;white-space:nowrap;}
+  .filter-btn.active{background:var(--charcoal);color:#fff;border-color:var(--charcoal);}
+
+  .lead{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:11px;padding:14px 15px;margin-bottom:10px;}
+  .lead.due{border-left-color:var(--coral);background:var(--coral-soft);}
+  .lead-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+  .lead-name{font-weight:700;font-size:15.5px;}
+  .lead-type{font-size:12px;color:var(--ink-soft);}
+  .badge{font-size:10.5px;padding:3px 10px;border-radius:20px;font-weight:600;white-space:nowrap;}
+  .b-new{background:#eef0f2;color:#555;}
+  .b-sent{background:var(--teal-soft);color:var(--teal-dark);}
+  .b-followup{background:var(--coral-soft);color:#a8402a;}
+  .b-interested{background:#dff3ea;color:var(--teal-dark);}
+  .b-converted{background:var(--teal);color:#fff;}
+  .b-lost{background:#eee;color:#999;}
+  .lead-meta{font-size:12.5px;color:var(--ink-soft);margin-top:7px;line-height:1.7;}
+  .due-tag{display:inline-block;margin-top:7px;font-size:11.5px;color:#a8402a;font-weight:700;}
+  .lead-actions{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap;}
+  .lead-actions button, .lead-actions select{flex:1;min-width:86px;padding:8px 6px;border-radius:7px;border:1px solid var(--line);background:#fff;font-family:'Hind Siliguri',sans-serif;font-size:12.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;}
+  .btn-send{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:600;}
+  .btn-icon-only{max-width:42px;flex:0 0 auto;}
+  .btn-edit{color:var(--charcoal);}
+  .btn-del{color:#a8402a;}
+
+  .edit-form{background:#fafbfa;border-radius:8px;padding:10px;margin-top:8px;}
+  .edit-actions{display:flex;gap:8px;margin-top:8px;}
+  .edit-actions button{flex:1;padding:8px;border-radius:6px;font-size:13px;cursor:pointer;}
+
+  .empty-note{text-align:center;color:var(--ink-soft);font-size:13.5px;padding:34px 16px;}
+  .empty-note .icon{color:#c8cdc9;margin-bottom:8px;}
+
+  .settings-toggle{display:flex;justify-content:space-between;align-items:center;cursor:pointer;}
+  .settings-body{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
+  .settings-body.open{display:block;}
+  .settings-hint{font-size:11.5px;color:var(--ink-soft);margin:2px 0 0;}
+
+  .bottom-actions{display:flex;gap:8px;margin-top:6px;}
+  .bottom-actions .btn-secondary{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;}
+
+  .loading{text-align:center;padding:50px 20px;color:var(--ink-soft);font-size:14px;}
+  .spin{animation:spin 1s linear infinite;display:inline-block;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  .disclaimer{text-align:center;font-size:11.5px;color:var(--ink-soft);padding:14px 20px 0;line-height:1.7;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="sync-pill" id="syncPill">প্রস্তুত হচ্ছে…</div>
+  <div class="brand-row">
+    <div class="monogram">AK</div>
+    <h1>লিড ম্যানেজার</h1>
+  </div>
+  <p>সংগ্রহ করুন, ফলোআপ করুন, কাস্টমার বানান</p>
+</header>
+
+<div class="wrap" id="mainWrap" style="display:none;">
+
+  <div class="stats">
+    <div class="stat">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <div class="n" id="statTotal">০</div><div class="l">মোট লিড</div>
+    </div>
+    <div class="stat">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      <div class="n" id="statSent">০</div><div class="l">মেসেজ পাঠানো</div>
+    </div>
+    <div class="stat">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <div class="n" id="statInterested">০</div><div class="l">আগ্রহী</div>
+    </div>
+    <div class="stat">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <div class="n" id="statConverted">০</div><div class="l">কনভার্টেড</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>
+      <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      নতুন লিড যোগ করুন
+    </h2>
+    <label>ব্যবসার নাম</label>
+    <input type="text" id="fName" placeholder="যেমনঃ রহিম জেনারেল স্টোর">
+    <div class="row2">
+      <div><label>ধরন</label>
+        <select id="fType">
+          <option>দোকান</option><option>রেস্টুরেন্ট</option><option>কোচিং/স্কুল</option>
+          <option>ক্লিনিক</option><option>সেলুন/পার্লার</option><option>অন্যান্য</option>
+        </select>
+      </div>
+      <div><label>ফোন/WhatsApp</label><input type="tel" id="fPhone" placeholder="01XXXXXXXXX"></div>
+    </div>
+    <label>ঠিকানা/এলাকা</label>
+    <input type="text" id="fAddress" placeholder="যেমনঃ মিরপুর-১০, ঢাকা">
+    <label>নোট (ঐচ্ছিক)</label>
+    <input type="text" id="fNote" placeholder="FB পেজ থেকে পাওয়া, ইত্যাদি">
+    <button class="btn btn-primary" onclick="addLead()">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      লিড যোগ করুন
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="settings-toggle" onclick="toggleSettings()">
+      <h2 style="margin:0;">
+        <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        মেসেজ টেমপ্লেট
+      </h2>
+      <span id="settingsArrow">▾</span>
+    </div>
+    <div class="settings-body" id="settingsBody">
+      <label>প্রথম মেসেজ (নতুন লিডের জন্য)</label>
+      <textarea id="tplNew"></textarea>
+      <p class="settings-hint">{name} লিখলে সেখানে ব্যবসার নাম অটো বসে যাবে</p>
+      <label>ফলোআপ মেসেজ</label>
+      <textarea id="tplFollowup"></textarea>
+      <p class="settings-hint">{name} লিখলে সেখানে ব্যবসার নাম অটো বসে যাবে</p>
+      <button class="btn btn-primary" onclick="saveTemplates()">টেমপ্লেট সেভ করুন</button>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="searchBox" placeholder="নাম বা ফোন নাম্বার দিয়ে খুঁজুন" oninput="render()">
+  </div>
+
+  <div class="filters" id="filterBar"></div>
+
+  <div id="leadsList"></div>
+
+  <div class="bottom-actions">
+    <button class="btn btn-secondary" onclick="exportCSV()">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      CSV ডাউনলোড
+    </button>
+    <button class="btn btn-secondary" onclick="clearAll()" style="color:#a8402a;">সব মুছুন</button>
+  </div>
+
+</div>
+
+<div class="loading" id="loadingBox">
+  <svg class="icon-lg spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+  <div style="margin-top:8px;">লোড হচ্ছে…</div>
+</div>
+
+<div class="disclaimer">
+  এই ভার্সনে ডাটা স্থায়ীভাবে সেভ থাকে — Claude এর মধ্যে যতবার ফিরে আসবে, লিড লিস্ট ঠিক আগের মতোই পাবে। WhatsApp মেসেজ একটার পর একটা (ম্যানুয়াল ক্লিকে) পাঠানো হয় — এটাই একমাত্র নিরাপদ পদ্ধতি।
+</div>
+
+<script>
+let leads = [];
+let templates = {};
+let currentFilter = 'all';
+let editingId = null;
+let idCounter = 1;
+
+const STATUS = {
+  new: {label:'নতুন', badge:'b-new'},
+  sent: {label:'মেসেজ পাঠানো হয়েছে', badge:'b-sent'},
+  followup: {label:'ফলোআপ দরকার', badge:'b-followup'},
+  interested: {label:'আগ্রহী', badge:'b-interested'},
+  converted: {label:'কনভার্টেড ✅', badge:'b-converted'},
+  lost: {label:'আগ্রহী না', badge:'b-lost'}
+};
+
+const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function toBn(n){ return String(n).replace(/[0-9]/g, d=>bnDigits[d]); }
+const bnMonths = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+function formatDateBn(dateStr){
+  const d = new Date(dateStr+'T00:00:00');
+  return `${toBn(d.getDate())} ${bnMonths[d.getMonth()]}`;
+}
+
+function todayStr(){ return new Date().toISOString().split('T')[0]; }
+function addDays(dateStr, n){
+  const d = new Date(dateStr+'T00:00:00');
+  d.setDate(d.getDate()+n);
+  return d.toISOString().split('T')[0];
+}
+
+function defaultTemplates(){
+  return {
+    newMsg: 'আসসালামু আলাইকুম, আমি AppKutir Software Solutions থেকে বলছি। {name} এর জন্য আমরা কম খরচে সহজ ব্যবহারযোগ্য ডিজিটাল টুল বানিয়ে দিই (হিসাব, বিলিং, ইত্যাদি)। আপনার ব্যবসার জন্য একটা ফ্রি ডেমো দেখাতে চাই, সময় হলে জানাবেন।',
+    followupMsg: 'আসসালামু আলাইকুম, আগে {name} কে একটা মেসেজ দিয়েছিলাম আমাদের ডিজিটাল টুল সার্ভিস নিয়ে। ভাবলাম আরেকবার জানাই — কোনো প্রশ্ন থাকলে বলবেন, ফ্রি ডেমো দেখাতে পারি।'
+  };
+}
+
+function setSyncPill(state){
+  const el = document.getElementById('syncPill');
+  el.classList.remove('ok','err');
+  if(state==='saving'){ el.textContent='সেভ হচ্ছে…'; }
+  else if(state==='ok'){ el.textContent='✓ সেভ হয়েছে'; el.classList.add('ok'); }
+  else if(state==='err'){ el.textContent='⚠️ সেভ হয়নি'; el.classList.add('err'); }
+  else { el.textContent='প্রস্তুত হচ্ছে…'; }
+}
+
+async function loadData(){
+  try{
+    const res = await window.storage.get('leads', false);
+    leads = res ? JSON.parse(res.value) : [];
+  }catch(e){ leads = []; }
+
+  try{
+    const res = await window.storage.get('templates', false);
+    templates = res ? JSON.parse(res.value) : defaultTemplates();
+  }catch(e){ templates = defaultTemplates(); }
+
+  idCounter = leads.reduce((max,l)=>Math.max(max, l.id||0), 0) + 1;
+
+  document.getElementById('tplNew').value = templates.newMsg;
+  document.getElementById('tplFollowup').value = templates.followupMsg;
+
+  document.getElementById('loadingBox').style.display = 'none';
+  document.getElementById('mainWrap').style.display = 'block';
+  setSyncPill('ok');
+  render();
+}
+
+async function saveLeads(){
+  setSyncPill('saving');
+  try{
+    const result = await window.storage.set('leads', JSON.stringify(leads), false);
+    setSyncPill(result ? 'ok' : 'err');
+  }catch(e){ setSyncPill('err'); }
+}
+
+async function saveTemplates(){
+  templates.newMsg = document.getElementById('tplNew').value.trim() || defaultTemplates().newMsg;
+  templates.followupMsg = document.getElementById('tplFollowup').value.trim() || defaultTemplates().followupMsg;
+  setSyncPill('saving');
+  try{
+    const result = await window.storage.set('templates', JSON.stringify(templates), false);
+    setSyncPill(result ? 'ok' : 'err');
+  }catch(e){ setSyncPill('err'); }
+}
+
+function toggleSettings(){
+  const body = document.getElementById('settingsBody');
+  const arrow = document.getElementById('settingsArrow');
+  body.classList.toggle('open');
+  arrow.textContent = body.classList.contains('open') ? '▴' : '▾';
+}
+
+function addLead(){
+  const name = document.getElementById('fName').value.trim();
+  const type = document.getElementById('fType').value;
+  const phone = document.getElementById('fPhone').value.trim();
+  const address = document.getElementById('fAddress').value.trim();
+  const note = document.getElementById('fNote').value.trim();
+
+  if(!name || !phone){ alert('ব্যবসার নাম ও ফোন নাম্বার দিন'); return; }
+
+  leads.unshift({
+    id: idCounter++, name, type, phone, address, note,
+    status:'new', nextFollowUp:null, createdAt: todayStr()
+  });
+
+  document.getElementById('fName').value='';
+  document.getElementById('fPhone').value='';
+  document.getElementById('fAddress').value='';
+  document.getElementById('fNote').value='';
+
+  saveLeads();
+  render();
+}
+
+function normalizePhone(phone){
+  let p = phone.replace(/\D/g,'');
+  if(p.startsWith('0')) p = '88'+p;
+  return p;
+}
+
+function fillTemplate(tpl, name){
+  return tpl.split('{name}').join(name);
+}
+
+function messageFor(lead){
+  if(lead.status==='new') return fillTemplate(templates.newMsg, lead.name);
+  return fillTemplate(templates.followupMsg, lead.name);
+}
+
+function sendMessage(id){
+  const lead = leads.find(l=>l.id===id);
+  if(!lead) return;
+  const msg = messageFor(lead);
+  const url = `https://wa.me/${normalizePhone(lead.phone)}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+
+  if(lead.status==='new' || lead.status==='followup'){
+    lead.status='sent';
+    lead.nextFollowUp = addDays(todayStr(), 2);
+    saveLeads();
+    render();
+  }
+}
+
+function changeStatus(id, status){
+  const lead = leads.find(l=>l.id===id);
+  if(!lead) return;
+  lead.status = status;
+  if(status==='sent') lead.nextFollowUp = addDays(todayStr(),2);
+  if(status==='interested') lead.nextFollowUp = addDays(todayStr(),3);
+  if(status==='converted' || status==='lost') lead.nextFollowUp = null;
+  saveLeads();
+  render();
+}
+
+function removeLead(id){
+  if(!confirm('এই লিডটা মুছে ফেলতে চান?')) return;
+  leads = leads.filter(l=>l.id!==id);
+  saveLeads();
+  render();
+}
+
+function startEdit(id){
+  editingId = id;
+  render();
+}
+function cancelEdit(){
+  editingId = null;
+  render();
+}
+function saveEdit(id){
+  const lead = leads.find(l=>l.id===id);
+  if(!lead) return;
+  const name = document.getElementById('e_name_'+id).value.trim();
+  const phone = document.getElementById('e_phone_'+id).value.trim();
+  if(!name || !phone){ alert('নাম ও ফোন নাম্বার খালি রাখা যাবে না'); return; }
+  lead.name = name;
+  lead.type = document.getElementById('e_type_'+id).value;
+  lead.phone = phone;
+  lead.address = document.getElementById('e_address_'+id).value.trim();
+  lead.note = document.getElementById('e_note_'+id).value.trim();
+  editingId = null;
+  saveLeads();
+  render();
+}
+
+function isDueToday(lead){
+  if(!lead.nextFollowUp) return false;
+  if(lead.status==='converted' || lead.status==='lost') return false;
+  return lead.nextFollowUp <= todayStr();
+}
+
+function renderStats(){
+  document.getElementById('statTotal').textContent = toBn(leads.length);
+  document.getElementById('statSent').textContent = toBn(leads.filter(l=>['sent','followup','interested','converted'].includes(l.status)).length);
+  document.getElementById('statInterested').textContent = toBn(leads.filter(l=>l.status==='interested').length);
+  document.getElementById('statConverted').textContent = toBn(leads.filter(l=>l.status==='converted').length);
+}
+
+function renderFilters(){
+  const bar = document.getElementById('filterBar');
+  const tabs = [
+    {key:'all', label:'সব'},{key:'due', label:'আজ ফলোআপ'},
+    {key:'interested', label:'আগ্রহী'},{key:'converted', label:'কনভার্টেড'}
+  ];
+  bar.innerHTML = tabs.map(t=>`<button class="filter-btn ${currentFilter===t.key?'active':''}" onclick="setFilter('${t.key}')">${t.label}</button>`).join('');
+}
+
+function setFilter(key){ currentFilter = key; render(); }
+
+function renderLeads(){
+  const box = document.getElementById('leadsList');
+  let list = [...leads];
+  const q = (document.getElementById('searchBox').value||'').trim().toLowerCase();
+
+  if(currentFilter==='due') list = list.filter(isDueToday);
+  if(currentFilter==='interested') list = list.filter(l=>l.status==='interested');
+  if(currentFilter==='converted') list = list.filter(l=>l.status==='converted');
+  if(q) list = list.filter(l=> l.name.toLowerCase().includes(q) || l.phone.includes(q));
+
+  if(list.length===0){
+    box.innerHTML = `<div class="empty-note">
+      <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <div>এই ফিল্টারে কোনো লিড নেই</div>
+    </div>`;
+    return;
+  }
+
+  box.innerHTML = list.map(l=>{
+    if(editingId===l.id){
+      return `
+        <div class="lead">
+          <div class="edit-form">
+            <label>ব্যবসার নাম</label><input type="text" id="e_name_${l.id}" value="${l.name}">
+            <div class="row2">
+              <div><label>ধরন</label>
+                <select id="e_type_${l.id}">
+                  ${['দোকান','রেস্টুরেন্ট','কোচিং/স্কুল','ক্লিনিক','সেলুন/পার্লার','অন্যান্য'].map(t=>`<option ${t===l.type?'selected':''}>${t}</option>`).join('')}
+                </select>
+              </div>
+              <div><label>ফোন</label><input type="tel" id="e_phone_${l.id}" value="${l.phone}"></div>
+            </div>
+            <label>ঠিকানা</label><input type="text" id="e_address_${l.id}" value="${l.address||''}">
+            <label>নোট</label><input type="text" id="e_note_${l.id}" value="${l.note||''}">
+            <div class="edit-actions">
+              <button class="btn btn-primary" style="margin-top:0;" onclick="saveEdit(${l.id})">সেভ করুন</button>
+              <button class="btn btn-secondary" onclick="cancelEdit()">বাতিল</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const s = STATUS[l.status];
+    const due = isDueToday(l);
+    const statusOptions = Object.keys(STATUS).map(k=>`<option value="${k}" ${k===l.status?'selected':''}>${STATUS[k].label}</option>`).join('');
+    return `
+      <div class="lead ${due?'due':''}">
+        <div class="lead-top">
+          <div><div class="lead-name">${l.name}</div><div class="lead-type">${l.type}</div></div>
+          <span class="badge ${s.badge}">${s.label}</span>
+        </div>
+        <div class="lead-meta">
+          📞 ${l.phone}${l.address ? ' · 📍'+l.address : ''} · যোগ হয়েছেঃ ${formatDateBn(l.createdAt)}
+          ${l.note ? '<br>📝 '+l.note : ''}
+        </div>
+        ${due ? '<div class="due-tag">⏰ আজ ফলোআপ করার কথা</div>' : ''}
+        <div class="lead-actions">
+          <button class="btn-send" onclick="sendMessage(${l.id})">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            মেসেজ
+          </button>
+          <select onchange="changeStatus(${l.id}, this.value)">${statusOptions}</select>
+          <button class="btn-edit btn-icon-only" onclick="startEdit(${l.id})">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+          <button class="btn-del btn-icon-only" onclick="removeLead(${l.id})">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function exportCSV(){
+  if(leads.length===0){ alert('কোনো লিড নেই এখনো'); return; }
+  const headers = ['ব্যবসার নাম','ধরন','ফোন','ঠিকানা','স্ট্যাটাস','নোট','তৈরির তারিখ'];
+  const rows = leads.map(l=>[l.name, l.type, l.phone, l.address, STATUS[l.status].label, l.note, l.createdAt]);
+  const csv = [headers, ...rows].map(r => r.map(c => `"${(c||'').toString().replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `leads_${todayStr()}.csv`; a.click();
+  URL.revokeObjectURL(url);
+}
+
+async function clearAll(){
+  if(!confirm('সব লিড স্থায়ীভাবে মুছে যাবে। নিশ্চিত?')) return;
+  leads = [];
+  await saveLeads();
+  render();
+}
+
+function render(){
+  renderStats();
+  renderFilters();
+  renderLeads();
+}
+
+loadData();
+</script>
+</body>
+</html>
